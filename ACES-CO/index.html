@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACES-CO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Animated Background Particles -->
+    <div class="particles fixed inset-0 pointer-events-none" style="z-index: 0;">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="glass shadow-lg sticky top-0 z-50 backdrop-blur-xl border-b border-white/20">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600 neon-glow">ACES-CO</a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#" class="nav-link text-gray-700 hover:text-green-600 font-semibold">Home</a>
+                <a href="#features" class="nav-link text-gray-700 hover:text-green-600 font-semibold">Features</a>
+                <a href="#how-it-works" class="nav-link text-gray-700 hover:text-green-600 font-semibold">How It Works</a>
+                <a href="calculator.html" class="nav-link text-gray-700 hover:text-green-600 font-semibold">
+                    <i class="fas fa-calculator mr-1"></i>Calculator
+                </a>
+                <a href="login.html" class="nav-link text-gray-700 hover:text-green-600 font-semibold">Login</a>
+                <a href="signup.html" class="bg-gradient-to-r from-green-500 to-emerald-600 text-white py-3 px-8 rounded-full hover:from-green-600 hover:to-emerald-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-2xl pulse-glow font-bold">Sign Up</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-600 hover:text-green-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-100">Home</a>
+            <a href="#features" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-100">Features</a>
+            <a href="#how-it-works" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-100">How It Works</a>
+            <a href="login.html" class="block py-2 px-4 text-sm text-gray-600 hover:bg-gray-100">Login</a>
+            <a href="signup.html" class="block py-2 px-4 text-sm bg-green-600 text-white text-center rounded-md m-2">Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-gradient-to-br from-gray-900 via-gray-800 to-green-900 overflow-hidden pattern-overlay" style="min-height: 90vh;">
+        <!-- Floating Shapes Background -->
+        <div class="floating-shapes"></div>
+        
+        <!-- Animated Gradient Blob -->
+        <div class="absolute top-20 right-10 w-96 h-96 bg-gradient-to-r from-green-400 to-blue-500 opacity-20 blur-3xl rounded-full blob"></div>
+        <div class="absolute bottom-20 left-10 w-80 h-80 bg-gradient-to-r from-purple-400 to-pink-500 opacity-20 blur-3xl rounded-full blob" style="animation-delay: -4s;"></div>
+        
+        <div class="container mx-auto px-6 py-24 text-center relative z-10 flex items-center justify-center" style="min-height: 90vh;">
+            <div class="max-w-5xl">
+                <h1 class="text-5xl md:text-7xl font-black text-white leading-tight fade-in-up">
+                    The Future of 
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-emerald-500 to-teal-400 inline-block transform hover:scale-110 transition-transform duration-300 neon-glow">E-Waste</span> 
+                    Management
+                </h1>
+                <p class="mt-8 text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto slide-in-left" style="animation-delay: 0.2s;">Connecting e-waste suppliers directly with recyclers. An intelligent, transparent, and sustainable supply chain.</p>
+                
+                <div class="mt-12 flex flex-col sm:flex-row gap-6 justify-center items-center bounce-in" style="animation-delay: 0.4s;">
+                    <a href="signup.html" class="bg-gradient-to-r from-green-500 to-emerald-600 text-white py-4 px-12 rounded-full text-lg font-bold hover:from-green-600 hover:to-emerald-700 transform hover:scale-110 transition-all duration-300 shadow-2xl hover:shadow-green-500/50 pulse-glow ripple">
+                        Get Started Now
+                    </a>
+                    <a href="#features" class="glass border-2 border-white/30 text-white py-4 px-12 rounded-full text-lg font-bold hover:bg-white/10 transform hover:scale-110 transition-all duration-300 shadow-xl">
+                        Learn More
+                    </a>
+                </div>
+                
+                <!-- Floating Icon Animations -->
+                <div class="mt-16 flex justify-center gap-8 opacity-70">
+                    <div class="float" style="animation-delay: 0s;">
+                        <svg class="w-12 h-12 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                        </svg>
+                    </div>
+                    <div class="float" style="animation-delay: 0.5s;">
+                        <svg class="w-12 h-12 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="float" style="animation-delay: 1s;">
+                        <svg class="w-12 h-12 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Divider -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none" style="transform: rotate(180deg);">
+            <svg class="relative block w-full h-24" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#f3f4f6" opacity=".3"></path>
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#f3f4f6" opacity=".5"></path>
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#f3f4f6"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-white relative overflow-hidden">
+        <!-- Animated Starfield Background -->
+        <canvas id="features-starfield" class="absolute inset-0 w-full h-full pointer-events-none" style="z-index:1;"></canvas>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-green-600 mb-4 scroll-fade-in">Key Features</h2>
+            <p class="text-center text-gray-600 mb-16 text-lg scroll-fade-in" style="animation-delay: 0.1s;">Everything you need for a smarter e-waste lifecycle.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Feature 1 -->
+                <div class="card gradient-border hover-lift scroll-fade-in stagger-1 bg-white p-8 rounded-2xl group">
+                    <div class="flex items-center justify-center h-20 w-20 rounded-full bg-gradient-to-br from-green-400 to-emerald-500 text-white mb-6 transform group-hover:rotate-12 group-hover:scale-110 transition-all duration-300 shadow-lg">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-green-600 transition-colors">Intelligent Recycler Matching</h3>
+                    <p class="text-gray-600 leading-relaxed">Our algorithm connects you with the best recycler based on distance, capacity, and compliance.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="card gradient-border hover-lift scroll-fade-in stagger-2 bg-white p-8 rounded-2xl group">
+                    <div class="flex items-center justify-center h-20 w-20 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 text-white mb-6 transform group-hover:rotate-12 group-hover:scale-110 transition-all duration-300 shadow-lg">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v.01"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-blue-600 transition-colors">Dynamic Pricing Engine</h3>
+                    <p class="text-gray-600 leading-relaxed">Get fair, market-driven prices for your e-waste based on condition, weight, and demand.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="card gradient-border hover-lift scroll-fade-in stagger-3 bg-white p-8 rounded-2xl group">
+                    <div class="flex items-center justify-center h-20 w-20 rounded-full bg-gradient-to-br from-purple-400 to-pink-500 text-white mb-6 transform group-hover:rotate-12 group-hover:scale-110 transition-all duration-300 shadow-lg">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-purple-600 transition-colors">Carbon Footprint Tracking</h3>
+                    <p class="text-gray-600 leading-relaxed">Visualize your positive environmental impact with real-time CO₂ savings analytics.</p>
+                </div>
+                <!-- Feature 4 -->
+                 <div class="card gradient-border hover-lift scroll-fade-in stagger-4 bg-white p-8 rounded-2xl group">
+                    <div class="flex items-center justify-center h-20 w-20 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 text-white mb-6 transform group-hover:rotate-12 group-hover:scale-110 transition-all duration-300 shadow-lg">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10l2-2h8zM21 12h-4"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-orange-600 transition-colors">Optimized Logistics</h3>
+                    <p class="text-gray-600 leading-relaxed">Smart batching of pickups reduces transport trips, saving fuel and time.</p>
+                </div>
+                <!-- Feature 5 -->
+                <div class="card gradient-border hover-lift scroll-fade-in stagger-5 bg-white p-8 rounded-2xl group">
+                    <div class="flex items-center justify-center h-20 w-20 rounded-full bg-gradient-to-br from-teal-400 to-cyan-500 text-white mb-6 transform group-hover:rotate-12 group-hover:scale-110 transition-all duration-300 shadow-lg">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 20.417l4.5-4.5M12 14a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-teal-600 transition-colors">End-to-End Transparency</h3>
+                    <p class="text-gray-600 leading-relaxed">Track your e-waste from pickup to certified recycling with real-time status updates.</p>
+                </div>
+                <!-- Feature 6 -->
+                <div class="card gradient-border hover-lift scroll-fade-in stagger-6 bg-white p-8 rounded-2xl group">
+                    <div class="flex items-center justify-center h-20 w-20 rounded-full bg-gradient-to-br from-rose-400 to-red-500 text-white mb-6 transform group-hover:rotate-12 group-hover:scale-110 transition-all duration-300 shadow-lg">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l-3 3m6 0l-3-3m-3 12l-3 3m6 0l-3-3"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 group-hover:text-rose-600 transition-colors">Green Incentives</h3>
+                    <p class="text-gray-600 leading-relaxed">Earn "Green Points" and climb the leaderboard for your sustainable contributions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+        <script>
+        // Starfield animation for Key Features section
+        (function() {
+            const canvas = document.getElementById('features-starfield');
+            if (!canvas) return;
+            function resize() {
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+            const ctx = canvas.getContext('2d');
+            const STAR_COLOR = '#0a174e'; // dark blue
+            const STAR_COUNT = Math.floor((canvas.width * canvas.height) / 1800);
+            let stars = [];
+            function randomStar() {
+                return {
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 1.2 + 0.4,
+                    dx: (Math.random() - 0.5) * 0.08,
+                    dy: (Math.random() - 0.5) * 0.08
+                };
+            }
+            function createStars() {
+                stars = [];
+                for (let i = 0; i < STAR_COUNT; i++) {
+                    stars.push(randomStar());
+                }
+            }
+            createStars();
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let s of stars) {
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, 2 * Math.PI);
+                    ctx.fillStyle = STAR_COLOR;
+                    ctx.globalAlpha = 0.7;
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                    s.x += s.dx;
+                    s.y += s.dy;
+                    if (s.x < 0 || s.x > canvas.width || s.y < 0 || s.y > canvas.height) {
+                        Object.assign(s, randomStar());
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+            window.addEventListener('resize', () => {
+                resize();
+                createStars();
+            });
+        })();
+        </script>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-24 bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 relative overflow-hidden" style="background-image: url('data:image/svg+xml,%3Csvg width="100" height="20" viewBox="0 0 100 20" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M21.184 20c.357-.13.72-.264 1.088-.402l1.768-.661C33.64 15.347 39.647 14 50 14c10.271 0 15.362 1.222 24.629 4.928.955.383 1.869.74 2.75 1.072h6.225c-2.51-.73-5.139-1.691-8.233-2.928C65.888 13.278 60.562 12 50 12c-10.626 0-16.855 1.397-26.66 5.063l-1.767.662c-2.475.923-4.66 1.674-6.724 2.275h6.335zm0-20C13.258 2.892 8.077 4 0 4V2c5.744 0 9.951-.574 14.85-2h6.334zM77.38 0C85.239 2.966 90.502 4 100 4V2c-6.842 0-11.386-.542-16.396-2h-6.225zM0 14c8.44 0 13.718-1.21 22.272-4.402l1.768-.661C33.64 5.347 39.647 4 50 4c10.271 0 15.362 1.222 24.629 4.928C84.112 12.722 89.438 14 100 14v-2c-10.271 0-15.362-1.222-24.629-4.928C65.888 3.278 60.562 2 50 2 39.374 2 33.145 3.397 23.34 7.063l-1.767.662C13.223 10.84 8.163 12 0 12v2z" fill="%238b5cf6" fill-opacity="0.08" fill-rule="evenodd"/%3E%3C/svg%3E')">
+        <div class="absolute top-20 left-10 w-96 h-96 bg-gradient-to-r from-purple-400 to-pink-500 opacity-15 blur-3xl rounded-full blob"></div>
+        <div class="absolute bottom-20 right-10 w-80 h-80 bg-gradient-to-r from-indigo-400 to-blue-500 opacity-15 blur-3xl rounded-full blob" style="animation-delay: -3s;"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-green-600 mb-16 scroll-fade-in">How It Works</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-20">
+                <!-- Step 1 -->
+                <div class="flex flex-col items-center text-center max-w-sm scroll-fade-in stagger-1 group">
+                    <div class="relative mb-6">
+                        <div class="absolute inset-0 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full blur-xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
+                        <div class="relative flex items-center justify-center h-28 w-28 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 text-white font-black text-4xl shadow-2xl transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 pulse-glow">1</div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 group-hover:text-green-600 transition-colors">List Your E-Waste</h3>
+                    <p class="text-gray-600 leading-relaxed">Select the category, condition, and quantity of your e-waste. Upload images and set your location.</p>
+                </div>
+                <!-- Arrow -->
+                <div class="hidden md:block text-green-500 wave">
+                    <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex flex-col items-center text-center max-w-sm scroll-fade-in stagger-2 group">
+                    <div class="relative mb-6">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full blur-xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
+                        <div class="relative flex items-center justify-center h-28 w-28 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-black text-4xl shadow-2xl transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 pulse-glow">2</div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 group-hover:text-blue-600 transition-colors">Get Matched</h3>
+                    <p class="text-gray-600 leading-relaxed">Our system instantly assigns the highest-scoring recycler for your listing.</p>
+                </div>
+                <!-- Arrow -->
+                <div class="hidden md:block text-blue-500 wave" style="animation-delay: 0.5s;">
+                    <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex flex-col items-center text-center max-w-sm scroll-fade-in stagger-3 group">
+                    <div class="relative mb-6">
+                        <div class="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full blur-xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
+                        <div class="relative flex items-center justify-center h-28 w-28 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 text-white font-black text-4xl shadow-2xl transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 pulse-glow">3</div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 group-hover:text-purple-600 transition-colors">Schedule Pickup</h3>
+                    <p class="text-gray-600 leading-relaxed">Confirm the pickup schedule. Our logistics network ensures a timely and efficient collection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-100 relative overflow-hidden" style="background-image: radial-gradient(circle, #f59e0b 1px, transparent 1px); background-size: 30px 30px; background-position: 0 0, 15px 15px;">
+        <!-- Decorative Blobs -->
+        <div class="absolute top-10 right-20 w-72 h-72 bg-gradient-to-r from-orange-300 to-amber-400 opacity-20 blur-3xl rounded-full blob"></div>
+        <div class="absolute bottom-10 left-20 w-96 h-96 bg-gradient-to-r from-yellow-300 to-orange-400 opacity-15 blur-3xl rounded-full blob" style="animation-delay: -2s;"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-5xl font-black text-gray-800 mb-6">
+                    <i class="fas fa-quote-left text-green-600 mr-3"></i>
+                    What Our Users Say
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Real experiences from people making a difference</p>
+            </div>
+
+            <div class="relative max-w-5xl mx-auto">
+                <!-- Carousel -->
+                <div id="testimonial-carousel" class="overflow-hidden">
+                    <div class="testimonial-track flex transition-transform duration-500 ease-in-out">
+                        <!-- Testimonial 1 -->
+                        <div class="testimonial-slide min-w-full px-4">
+                            <div class="glass rounded-3xl p-10 shadow-xl border border-white/30 mx-auto max-w-3xl">
+                                <div class="flex items-center mb-6">
+                                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mr-4">
+                                        R
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-bold text-gray-800">Rajesh Kumar</h4>
+                                        <p class="text-gray-600">IT Company Owner</p>
+                                        <div class="flex gap-1 mt-1">
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-lg italic leading-relaxed">
+                                    "ACES-CO made disposing of our old computer equipment so easy! The pricing was fair, pickup was prompt, and I love knowing we're contributing to a greener planet. Highly recommended!"
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="testimonial-slide min-w-full px-4">
+                            <div class="glass rounded-3xl p-10 shadow-xl border border-white/30 mx-auto max-w-3xl">
+                                <div class="flex items-center mb-6">
+                                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mr-4">
+                                        P
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-bold text-gray-800">Priya Sharma</h4>
+                                        <p class="text-gray-600">Environmental Activist</p>
+                                        <div class="flex gap-1 mt-1">
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-lg italic leading-relaxed">
+                                    "Finally, a platform that makes e-waste recycling accessible to everyone. The transparency and ease of use are outstanding. This is exactly what our environment needs!"
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="testimonial-slide min-w-full px-4">
+                            <div class="glass rounded-3xl p-10 shadow-xl border border-white/30 mx-auto max-w-3xl">
+                                <div class="flex items-center mb-6">
+                                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mr-4">
+                                        A
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-bold text-gray-800">Amit Patel</h4>
+                                        <p class="text-gray-600">Recycling Facility Manager</p>
+                                        <div class="flex gap-1 mt-1">
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                            <i class="fas fa-star text-yellow-400"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-gray-700 text-lg italic leading-relaxed">
+                                    "As a recycler, ACES-CO has streamlined our entire procurement process. We get quality e-waste, fair pricing, and the platform is incredibly user-friendly. Game changer!"
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <button id="prev-testimonial" class="absolute left-0 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 rounded-full p-4 shadow-xl hover:shadow-2xl transform hover:scale-110 transition-all z-10">
+                    <i class="fas fa-chevron-left text-xl"></i>
+                </button>
+                <button id="next-testimonial" class="absolute right-0 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-gray-800 rounded-full p-4 shadow-xl hover:shadow-2xl transform hover:scale-110 transition-all z-10">
+                    <i class="fas fa-chevron-right text-xl"></i>
+                </button>
+
+                <!-- Dots -->
+                <div class="flex justify-center gap-3 mt-8">
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-green-600 transition-all" data-index="0"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 transition-all" data-index="1"></button>
+                    <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 transition-all" data-index="2"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gradient-to-br from-blue-50 via-indigo-50 to-violet-100 relative overflow-hidden" style="background-image: url('data:image/svg+xml,%3Csvg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%233b82f6" fill-opacity="0.06"%3E%3Cpath d="M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10zm10 8c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm40 40c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8z" /%3E%3C/g%3E%3C/g%3E%3C/svg%3E')">
+        <!-- Decorative Blobs -->
+        <div class="absolute top-20 left-10 w-80 h-80 bg-gradient-to-r from-blue-400 to-cyan-500 opacity-15 blur-3xl rounded-full blob"></div>
+        <div class="absolute bottom-20 right-10 w-72 h-72 bg-gradient-to-r from-indigo-400 to-purple-500 opacity-15 blur-3xl rounded-full blob" style="animation-delay: -4s;"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 fade-in-up">
+                <h2 class="text-5xl font-black text-gray-800 mb-6">
+                    <i class="fas fa-question-circle text-green-600 mr-3"></i>
+                    Frequently Asked Questions
+                </h2>
+                <p class="text-xl text-white max-w-2xl mx-auto">Everything you need to know about e-waste recycling</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item glass rounded-2xl overflow-hidden border border-white/30 shadow-lg">
+                    <button class="faq-question w-full text-left px-8 py-6 flex items-center justify-between hover:bg-white/50 transition-all">
+                        <span class="text-lg font-bold text-white pr-8">
+                            <i class="fas fa-recycle text-green-600 mr-3"></i>
+                            What types of e-waste do you accept?
+                        </span>
+                        <i class="fas fa-chevron-down text-green-600 text-xl transition-transform"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-8 pb-6 text-gray-100 leading-relaxed">
+                            We accept all types of electronic waste including smartphones, laptops, tablets, desktop computers, monitors, printers, keyboards, mice, cables, chargers, batteries, and other electronic devices. Whether working or broken, we handle it all responsibly.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item glass rounded-2xl overflow-hidden border border-white/30 shadow-lg">
+                    <button class="faq-question w-full text-left px-8 py-6 flex items-center justify-between hover:bg-white/50 transition-all">
+                        <span class="text-lg font-bold text-white pr-8">
+                            <i class="fas fa-dollar-sign text-green-600 mr-3"></i>
+                            How is the pricing determined?
+                        </span>
+                        <i class="fas fa-chevron-down text-green-600 text-xl transition-transform"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-8 pb-6 text-gray-100 leading-relaxed">
+                            Our pricing is based on device type, condition, and current market rates for recyclable materials. Use our online calculator to get an instant estimate. We offer competitive rates and ensure fair compensation for your e-waste.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item glass rounded-2xl overflow-hidden border border-white/30 shadow-lg">
+                    <button class="faq-question w-full text-left px-8 py-6 flex items-center justify-between hover:bg-white/50 transition-all">
+                        <span class="text-lg font-bold text-white pr-8">
+                            <i class="fas fa-truck text-green-600 mr-3"></i>
+                            Do you offer pickup services?
+                        </span>
+                        <i class="fas fa-chevron-down text-green-600 text-xl transition-transform"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-8 pb-6 text-gray-100 leading-relaxed">
+                            Yes! We offer free pickup services for bulk e-waste. Simply schedule a pickup through your dashboard after creating an account. Our logistics team will coordinate a convenient time for collection.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item glass rounded-2xl overflow-hidden border border-white/30 shadow-lg">
+                    <button class="faq-question w-full text-left px-8 py-6 flex items-center justify-between hover:bg-white/50 transition-all">
+                        <span class="text-lg font-bold text-white pr-8">
+                            <i class="fas fa-shield-alt text-green-600 mr-3"></i>
+                            How do you ensure data security?
+                        </span>
+                        <i class="fas fa-chevron-down text-green-600 text-xl transition-transform"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-8 pb-6 text-gray-100 leading-relaxed">
+                            We take data security very seriously. All devices are professionally wiped using certified data destruction methods. We provide certificates of data destruction upon request. However, we recommend backing up and wiping your data before disposal.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="faq-item glass rounded-2xl overflow-hidden border border-white/30 shadow-lg">
+                    <button class="faq-question w-full text-left px-8 py-6 flex items-center justify-between hover:bg-white/50 transition-all">
+                        <span class="text-lg font-bold text-white pr-8">
+                            <i class="fas fa-leaf text-green-600 mr-3"></i>
+                            What happens to the e-waste after collection?
+                        </span>
+                        <i class="fas fa-chevron-down text-green-600 text-xl transition-transform"></i>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-8 pb-6 text-gray-100 leading-relaxed">
+                            E-waste is processed at certified recycling facilities where materials are safely extracted and repurposed. Precious metals are recovered, plastics are recycled, and hazardous materials are disposed of responsibly. Nothing goes to landfills.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative bg-gradient-to-br from-gray-900 via-gray-800 to-green-900 text-white py-16 overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 right-20 w-64 h-64 bg-gradient-to-r from-green-400 to-emerald-400 blur-3xl rounded-full blob"></div>
+            <div class="absolute bottom-10 left-20 w-72 h-72 bg-gradient-to-r from-blue-400 to-purple-400 blur-3xl rounded-full blob" style="animation-delay: -3s;"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="mb-8">
+                <a href="index.html" class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-500 neon-glow">ACES-CO</a>
+                <p class="mt-4 text-gray-300 text-lg">A new era of sustainable e-waste management.</p>
+            </div>
+            
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="#" class="text-gray-400 hover:text-green-400 transition-colors transform hover:scale-110 duration-300">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-green-400 transition-colors transform hover:scale-110 duration-300">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-green-400 transition-colors transform hover:scale-110 duration-300">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+            </div>
+            
+            <p class="text-gray-400">&copy; 2026 ACES-CO. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/components.js"></script>
+    
+    <script>
+        // Testimonial Carousel
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial-slide');
+        const totalTestimonials = testimonials.length;
+        const track = document.querySelector('.testimonial-track');
+        const dots = document.querySelectorAll('.testimonial-dot');
+
+        function showTestimonial(index) {
+            currentTestimonial = (index + totalTestimonials) % totalTestimonials;
+            track.style.transform = `translateX(-${currentTestimonial * 100}%)`;
+            
+            dots.forEach((dot, i) => {
+                if (i === currentTestimonial) {
+                    dot.classList.remove('bg-gray-300');
+                    dot.classList.add('bg-green-600', 'scale-125');
+                } else {
+                    dot.classList.remove('bg-green-600', 'scale-125');
+                    dot.classList.add('bg-gray-300');
+                }
+            });
+        }
+
+        document.getElementById('prev-testimonial').addEventListener('click', () => {
+            showTestimonial(currentTestimonial - 1);
+        });
+
+        document.getElementById('next-testimonial').addEventListener('click', () => {
+            showTestimonial(currentTestimonial + 1);
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                showTestimonial(parseInt(dot.dataset.index));
+            });
+        });
+
+        // Auto-advance testimonials
+        setInterval(() => {
+            showTestimonial(currentTestimonial + 1);
+        }, 5000);
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const answer = faqItem.querySelector('.faq-answer');
+                const icon = button.querySelector('.fa-chevron-down');
+                
+                // Close all other FAQs
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (item !== faqItem) {
+                        item.querySelector('.faq-answer').style.maxHeight = '0';
+                        item.querySelector('.fa-chevron-down').style.transform = 'rotate(0deg)';
+                    }
+                });
+                
+                // Toggle current FAQ
+                if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+                    answer.style.maxHeight = '0';
+                    icon.style.transform = 'rotate(0deg)';
+                } else {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                    icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+    </script>
+    <script src="assets/js/main.js"></script>
+
+</body>
+</html>

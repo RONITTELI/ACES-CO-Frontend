@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Waste Calculator - ACES-CO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans">
+        <!-- Animated Modern Background -->
+        <div class="fixed inset-0 -z-10 bg-gradient-to-br from-[#232946] via-[#394867] to-[#6d83b5] animate-gradientMove">
+            <canvas id="calc-bg-dots" class="absolute inset-0 w-full h-full pointer-events-none opacity-30"></canvas>
+        </div>
+        <!-- Navbar -->
+    <nav class="glass shadow-lg sticky top-0 z-50 backdrop-blur-xl border-b border-white/20">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600 neon-glow">ACES-CO</a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="index.html" class="nav-link text-gray-700 hover:text-green-600 font-semibold">Home</a>
+                <a href="calculator.html" class="nav-link text-green-600 font-bold">Calculator</a>
+                <a href="login.html" class="nav-link text-gray-700 hover:text-green-600 font-semibold">Login</a>
+            </div>
+        </div>
+    </nav>
+    <div class="mt-8"></div>
+    <!-- Calculator Section -->
+    <div class="container mx-auto px-4 py-12">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-12 fade-in-up">
+                <h1 class="text-5xl font-black text-gray-800 mb-4">
+                    <i class="fas fa-calculator text-green-600 mr-3"></i>
+                    E-Waste Value Calculator
+                </h1>
+                <p class="text-xl text-gray-600">Estimate the value of your electronic waste instantly</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Calculator Form -->
+                <div class="glass rounded-2xl p-8 shadow-xl border border-white/30 scale-in">
+                    <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
+                        <span class="bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                            <i class="fas fa-list"></i>
+                        </span>
+                        Add Items
+                    </h2>
+
+                    <!-- Item Selection -->
+                    <div class="space-y-5">
+                        <!-- Device Type -->
+                        <div>
+                            <label class="block text-sm font-bold text-white mb-2">
+                                <i class="fas fa-mobile-alt text-green-400 mr-2"></i>Device Type
+                            </label>
+                            <select id="device-type" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent bg-white text-gray-800 transition-all">
+                                <option value="">Select a device...</option>
+                                <option value="smartphone" data-price="150">Smartphone</option>
+                                <option value="laptop" data-price="300">Laptop</option>
+                                <option value="tablet" data-price="100">Tablet</option>
+                                <option value="desktop" data-price="200">Desktop Computer</option>
+                                <option value="monitor" data-price="50">Monitor/Display</option>
+                                <option value="printer" data-price="30">Printer</option>
+                                <option value="keyboard" data-price="5">Keyboard/Mouse</option>
+                                <option value="cable" data-price="2">Cables/Chargers</option>
+                                <option value="battery" data-price="10">Batteries</option>
+                                <option value="other" data-price="20">Other Electronics</option>
+                            </select>
+                        </div>
+
+                        <!-- Condition -->
+                        <div>
+                            <label class="block text-sm font-bold text-white mb-2">
+                                <i class="fas fa-star text-green-400 mr-2"></i>Condition
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button type="button" class="condition-btn px-4 py-3 border-2 border-gray-300 rounded-xl hover:border-green-500 hover:bg-green-100 transition-all bg-white text-gray-800 font-semibold" data-multiplier="1.5">
+                                    <i class="fas fa-check-circle text-green-600"></i> Working
+                                </button>
+                                <button type="button" class="condition-btn px-4 py-3 border-2 border-gray-300 rounded-xl hover:border-orange-500 hover:bg-orange-100 transition-all bg-white text-gray-800 font-semibold" data-multiplier="1.0">
+                                    <i class="fas fa-wrench text-orange-600"></i> Faulty
+                                </button>
+                                <button type="button" class="condition-btn px-4 py-3 border-2 border-gray-300 rounded-xl hover:border-red-500 hover:bg-red-100 transition-all bg-white text-gray-800 font-semibold" data-multiplier="0.5">
+                                    <i class="fas fa-times-circle text-red-600"></i> Broken
+                                </button>
+                                <button type="button" class="condition-btn px-4 py-3 border-2 border-gray-300 rounded-xl hover:border-blue-500 hover:bg-blue-100 transition-all bg-white text-gray-800 font-semibold" data-multiplier="0.3">
+                                    <i class="fas fa-recycle text-blue-600"></i> Parts Only
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quantity -->
+                        <div>
+                            <label class="block text-sm font-bold text-white mb-2">
+                                <i class="fas fa-boxes text-green-400 mr-2"></i>Quantity
+                            </label>
+                            <div class="flex items-center gap-3">
+                                <div class="flex w-full">
+                                    <button type="button" id="decrease-qty" class="bg-white hover:bg-gray-100 text-gray-800 font-bold px-2.5 py-2 rounded-l-lg transition-all border-2 border-gray-300 text-base w-1/4">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <input type="number" id="quantity" value="1" min="1" class="w-1/2 text-center text-lg font-bold px-2 py-2 border-t-2 border-b-2 border-gray-300 focus:ring-2 focus:ring-green-500 bg-white text-gray-800" readonly>
+                                    <button type="button" id="increase-qty" class="bg-white hover:bg-gray-100 text-gray-800 font-bold px-2.5 py-2 rounded-r-lg transition-all border-2 border-gray-300 text-base w-1/4">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Add Button -->
+                        <button type="button" id="add-item" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-4 px-6 rounded-xl font-bold text-lg hover:from-green-600 hover:to-emerald-700 transform hover:scale-105 transition-all shadow-lg pulse-glow disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            <i class="fas fa-plus-circle mr-2"></i>Add to List
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Panel -->
+                <div class="space-y-6">
+                    <!-- Items List -->
+                    <div class="glass rounded-2xl p-8 shadow-xl border border-white/30 scale-in" style="animation-delay: 0.1s;">
+                        <h2 class="text-2xl font-bold text-white mb-6 flex items-center justify-between">
+                            <span class="flex items-center">
+                                <span class="bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-full w-10 h-10 flex items-center justify-center mr-3">
+                                    <i class="fas fa-clipboard-list"></i>
+                                </span>
+                                Your Items
+                            </span>
+                            <button id="clear-all" class="text-sm text-red-400 hover:text-red-300 font-semibold hidden">
+                                <i class="fas fa-trash-alt mr-1"></i>Clear All
+                            </button>
+                        </h2>
+                        
+                        <div id="items-list" class="space-y-3 mb-6 max-h-64 overflow-y-auto">
+                            <div class="text-center py-8 text-gray-400">
+                                <i class="fas fa-inbox text-5xl mb-3"></i>
+                                <p>No items added yet</p>
+                            </div>
+                        </div>
+
+                        <!-- Total Section -->
+                        <div class="border-t-2 border-white/20 pt-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-white font-semibold">Total Items:</span>
+                                <span id="total-items" class="text-2xl font-bold text-white">0</span>
+                            </div>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-white font-semibold">Estimated Value:</span>
+                                <span id="total-value" class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600">₹0</span>
+                            </div>
+                            <button id="get-quote" class="w-full bg-gradient-to-r from-purple-500 to-pink-600 text-white py-4 px-6 rounded-xl font-bold text-lg hover:from-purple-600 hover:to-pink-700 transform hover:scale-105 transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                <i class="fas fa-check-circle mr-2"></i>Get Official Quote
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Environmental Impact -->
+                    <div class="glass rounded-2xl p-6 shadow-xl border border-white/30 scale-in" style="animation-delay: 0.2s;">
+                        <h3 class="text-lg font-bold text-white mb-4 flex items-center">
+                            <i class="fas fa-leaf text-green-400 mr-2"></i>Your Environmental Impact
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-white">CO₂ Saved:</span>
+                                <span id="co2-saved" class="font-bold text-green-400">0 kg</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-white">E-Waste Diverted:</span>
+                                <span id="waste-diverted" class="font-bold text-blue-400">0 kg</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-white">Trees Equivalent:</span>
+                                <span id="trees-saved" class="font-bold text-emerald-400">0 trees</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let items = [];
+        let selectedCondition = null;
+        let quantity = 1;
+
+        // Quantity controls
+        document.getElementById('increase-qty').addEventListener('click', () => {
+            quantity++;
+            document.getElementById('quantity').value = quantity;
+        });
+
+        document.getElementById('decrease-qty').addEventListener('click', () => {
+            if (quantity > 1) {
+                quantity--;
+                document.getElementById('quantity').value = quantity;
+            }
+        });
+
+        // Condition selection
+        document.querySelectorAll('.condition-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.condition-btn').forEach(b => {
+                    b.classList.remove('border-green-500', 'bg-green-50', 'border-orange-500', 'bg-orange-50', 'border-red-500', 'bg-red-50', 'border-blue-500', 'bg-blue-50');
+                    b.classList.add('border-gray-200');
+                });
+                this.classList.remove('border-gray-200');
+                const color = this.querySelector('i').classList.contains('text-green-600') ? 'green' :
+                             this.querySelector('i').classList.contains('text-orange-600') ? 'orange' :
+                             this.querySelector('i').classList.contains('text-red-600') ? 'red' : 'blue';
+                this.classList.add(`border-${color}-500`, `bg-${color}-50`);
+                selectedCondition = parseFloat(this.dataset.multiplier);
+                updateAddButton();
+            });
+        });
+
+        // Device type selection
+        document.getElementById('device-type').addEventListener('change', updateAddButton);
+
+        function updateAddButton() {
+            const deviceType = document.getElementById('device-type').value;
+            const addBtn = document.getElementById('add-item');
+            addBtn.disabled = !(deviceType && selectedCondition !== null);
+        }
+
+        // Add item
+        document.getElementById('add-item').addEventListener('click', () => {
+            const select = document.getElementById('device-type');
+            const selectedOption = select.options[select.selectedIndex];
+            const deviceName = selectedOption.text;
+            const basePrice = parseFloat(selectedOption.dataset.price);
+            const value = basePrice * selectedCondition * quantity;
+
+            items.push({
+                name: deviceName,
+                quantity: quantity,
+                value: value,
+                weight: quantity * (basePrice / 50) // Rough weight estimate
+            });
+
+            updateDisplay();
+            
+            // Reset form
+            select.value = '';
+            document.querySelectorAll('.condition-btn').forEach(b => {
+                b.classList.remove('border-green-500', 'bg-green-50', 'border-orange-500', 'bg-orange-50', 'border-red-500', 'bg-red-50', 'border-blue-500', 'bg-blue-50');
+                b.classList.add('border-gray-200');
+            });
+            selectedCondition = null;
+            quantity = 1;
+            document.getElementById('quantity').value = 1;
+            document.getElementById('add-item').disabled = true;
+        });
+
+        // Update display
+        function updateDisplay() {
+            const listContainer = document.getElementById('items-list');
+            const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
+            const totalValue = items.reduce((sum, item) => sum + item.value, 0);
+            const totalWeight = items.reduce((sum, item) => sum + item.weight, 0);
+
+            if (items.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-8 text-gray-400">
+                        <i class="fas fa-inbox text-5xl mb-3"></i>
+                        <p>No items added yet</p>
+                    </div>
+                `;
+                document.getElementById('clear-all').classList.add('hidden');
+                document.getElementById('get-quote').disabled = true;
+            } else {
+                listContainer.innerHTML = items.map((item, index) => `
+                    <div class="flex items-center justify-between p-3 bg-white/60 rounded-lg border border-gray-200 hover:shadow-md transition-all">
+                        <div class="flex-1">
+                            <p class="font-semibold text-gray-800">${item.name}</p>
+                            <p class="text-sm text-gray-600">Qty: ${item.quantity}</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-green-600">₹${item.value.toFixed(0)}</span>
+                            <button class="text-red-500 hover:text-red-700 transition-colors" onclick="removeItem(${index})">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                document.getElementById('clear-all').classList.remove('hidden');
+                document.getElementById('get-quote').disabled = false;
+            }
+
+            document.getElementById('total-items').textContent = totalItems;
+            document.getElementById('total-value').textContent = `₹${totalValue.toFixed(0)}`;
+            
+            // Environmental impact
+            document.getElementById('co2-saved').textContent = `${(totalWeight * 2.5).toFixed(1)} kg`;
+            document.getElementById('waste-diverted').textContent = `${totalWeight.toFixed(1)} kg`;
+            document.getElementById('trees-saved').textContent = `${Math.floor(totalWeight / 10)} trees`;
+        }
+
+        // Remove item
+        function removeItem(index) {
+            items.splice(index, 1);
+            updateDisplay();
+        }
+
+        // Clear all
+        document.getElementById('clear-all').addEventListener('click', () => {
+            if (confirm('Are you sure you want to clear all items?')) {
+                items = [];
+                updateDisplay();
+            }
+        });
+
+        // Get quote
+        document.getElementById('get-quote').addEventListener('click', () => {
+            alert('Quote feature will be connected to backend. Total value: ₹' + items.reduce((sum, item) => sum + item.value, 0).toFixed(0));
+            // In real app: Send to backend, create listing, redirect to dashboard
+        });
+    </script>
+        <script>
+        // Animated dots background for calculator
+        (function() {
+            const canvas = document.getElementById('calc-bg-dots');
+            if (!canvas) return;
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+            const ctx = canvas.getContext('2d');
+            let dots = [];
+            function createDots() {
+                const count = Math.floor((canvas.width * canvas.height) / 3500);
+                dots = [];
+                for (let i = 0; i < count; i++) {
+                    dots.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: Math.random() * 1.5 + 0.5,
+                        dx: (Math.random() - 0.5) * 0.08,
+                        dy: (Math.random() - 0.5) * 0.08
+                    });
+                }
+            }
+            createDots();
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#b8c1ec';
+                for (let d of dots) {
+                    ctx.beginPath();
+                    ctx.arc(d.x, d.y, d.r, 0, 2 * Math.PI);
+                    ctx.globalAlpha = 0.7;
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                    d.x += d.dx;
+                    d.y += d.dy;
+                    if (d.x < 0 || d.x > canvas.width || d.y < 0 || d.y > canvas.height) {
+                        Object.assign(d, {x: Math.random() * canvas.width, y: Math.random() * canvas.height});
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+            window.addEventListener('resize', createDots);
+        })();
+        </script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACES-CO - Adaptive Circular E-Waste Supply Chain Optimizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981', // Green theme for eco-friendliness
+                        secondary: '#1F2937',
+                        accent: '#F59E0B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in { animation: fadeIn 1s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .hero-bg { background: linear-gradient(135deg, #10B981, #059669); }
+        .card-hover { transition: transform 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="text-2xl font-bold text-primary">ACES-CO</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="#home" class="text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                    <a href="#features" class="text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium">Features</a>
+                    <a href="#dashboard" class="text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium">Dashboard</a>
+                    <a href="#login" class="bg-primary text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-green-600">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-20 fade-in">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl font-bold mb-4">Revolutionize E-Waste Recycling</h1>
+            <p class="text-xl mb-8">Connect directly with certified recyclers, optimize logistics, and reduce your carbon footprint with ACES-CO.</p>
+            <a href="#features" class="bg-accent text-gray-900 px-8 py-3 rounded-full font-semibold hover:bg-yellow-400 transition">Explore Features</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12 text-secondary">Key Features</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-100 p-6 rounded-lg shadow-md card-hover">
+                    <div class="text-primary text-4xl mb-4">🔗</div>
+                    <h3 class="text-xl font-semibold mb-2">Direct Matching</h3>
+                    <p>AI-driven assignment of recyclers based on distance, capacity, and specialization.</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg shadow-md card-hover">
+                    <div class="text-primary text-4xl mb-4">💰</div>
+                    <h3 class="text-xl font-semibold mb-2">Dynamic Pricing</h3>
+                    <p>Fair, market-driven valuations for e-waste categories and conditions.</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg shadow-md card-hover">
+                    <div class="text-primary text-4xl mb-4">🌱</div>
+                    <h3 class="text-xl font-semibold mb-2">Carbon Optimization</h3>
+                    <p>Minimize emissions with batch logistics and real-time tracking.</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg shadow-md card-hover">
+                    <div class="text-primary text-4xl mb-4">📊</div>
+                    <h3 class="text-xl font-semibold mb-2">Transparency</h3>
+                    <p>End-to-end status tracking and digital certificates.</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg shadow-md card-hover">
+                    <div class="text-primary text-4xl mb-4">🎉</div>
+                    <h3 class="text-xl font-semibold mb-2">Gamification</h3>
+                    <p>Earn points, badges, and climb leaderboards for eco-actions.</p>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-lg shadow-md card-hover">
+                    <div class="text-primary text-4xl mb-4">📈</div>
+                    <h3 class="text-xl font-semibold mb-2">Analytics</h3>
+                    <p>Monitor sustainability metrics and platform performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section (Example for Supplier) -->
+    <section id="dashboard" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12 text-secondary">Supplier Dashboard</h2>
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-semibold">Welcome, Supplier!</h3>
+                    <button class="bg-primary text-white px-4 py-2 rounded-md hover:bg-green-600">List New E-Waste</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-lg mb-2">Active Listings</h4>
+                        <p class="text-3xl font-bold text-primary">5</p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-lg mb-2">Carbon Saved</h4>
+                        <p class="text-3xl font-bold text-blue-600">120 kg CO₂</p>
+                    </div>
+                    <div class="bg-yellow-50 p-4 rounded-lg">
+                        <h4 class="font-semibold text-lg mb-2">Green Points</h4>
+                        <p class="text-3xl font-bold text-yellow-600">850</p>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    <h4 class="text-xl font-semibold mb-4">Recent Listings</h4>
+                    <table class="w-full table-auto bg-white border">
+                        <thead>
+                            <tr class="bg-gray-200">
+                                <th class="px-4 py-2">Category</th>
+                                <th class="px-4 py-2">Weight</th>
+                                <th class="px-4 py-2">Status</th>
+                                <th class="px-4 py-2">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="px-4 py-2">Mobile Phones</td>
+                                <td class="px-4 py-2">2 kg</td>
+                                <td class="px-4 py-2 text-green-600">Picked Up</td>
+                                <td class="px-4 py-2"><button class="text-primary hover:underline">Track</button></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-2">Laptops</td>
+                                <td class="px-4 py-2">5 kg</td>
+                                <td class="px-4 py-2 text-yellow-600">Matched</td>
+                                <td class="px-4 py-2"><button class="text-primary hover:underline">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login/Register Modal (Simplified) -->
+    <div id="login" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+            <h3 class="text-2xl font-bold mb-4">Login</h3>
+            <form>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2">Email</label>
+                    <input type="email" class="w-full px-3 py-2 border rounded-md" placeholder="Enter your email">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2">Password</label>
+                    <input type="password" class="w-full px-3 py-2 border rounded-md" placeholder="Enter your password">
+                </div>
+                <button type="submit" class="w-full bg-primary text-white py-2 rounded-md hover:bg-green-600">Login</button>
+            </form>
+            <p class="mt-4 text-center"><a href="#" class="text-primary hover:underline">Register</a></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-secondary text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2023 ACES-CO. Building a sustainable future.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple modal toggle for login
+        document.querySelector('a[href="#login"]').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('login').classList.remove('hidden');
+        });
+        document.getElementById('login').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                e.currentTarget.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
